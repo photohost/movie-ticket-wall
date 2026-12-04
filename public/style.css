@@ -157,6 +157,9 @@ button:disabled{opacity:.55;cursor:wait}
 .admin-water-page .editor-panel select,
 .admin-water-page #ticket-search{border-color:var(--ed-field-line);background:var(--ed-field);color:var(--ed-ink)}
 .admin-water-page .editor-panel input[type=file]{color:var(--ed-dim)}
+.admin-water-page{color-scheme:dark}
+.admin-water-page .editor-panel input[type=date]{min-height:44px;cursor:pointer}
+.admin-water-page .editor-panel input[type=date]::-webkit-calendar-picker-indicator{opacity:.9;cursor:pointer;padding:4px}
 .admin-water-page .editor-panel input:focus-visible,
 .admin-water-page .editor-panel select:focus-visible,
 .admin-water-page #ticket-search:focus-visible,

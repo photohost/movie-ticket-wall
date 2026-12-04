@@ -278,3 +278,7 @@ reset();
 reloadList().catch(cause => {
   listStatus.textContent = cause.message || '無法讀取票根。';
 });
+
+// 暗色主題下日期欄位點任何位置都開啟日期選擇器
+const watchedOn = document.getElementById('watched-on');
+watchedOn?.addEventListener('click', () => { try { watchedOn.showPicker?.(); } catch {} });
