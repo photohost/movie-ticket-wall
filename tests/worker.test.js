@@ -91,7 +91,7 @@ test('authenticated editor can create, publish and revise a ticket', async t => 
     .setIssuer(issuer).setAudience('ticket-wall').setIssuedAt().setExpirationTime('1h').sign(privateKey);
   const rows = new Map();
   const env = {
-    TEAM_DOMAIN: issuer, POLICY_AUD: 'ticket-wall', ADMIN_EMAIL: 'owner@example.com',
+    TEAM_DOMAIN: issuer, POLICY_AUD: 'ticket-wall', ADMIN_EMAIL: 'second@example.com, Owner@example.com',
     ASSETS: { fetch: async asset => new URL(asset.url).pathname === '/admin'
       ? new Response('票根編輯室')
       : Response.redirect('https://watch.example/admin', 307) },

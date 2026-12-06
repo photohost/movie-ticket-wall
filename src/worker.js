@@ -96,7 +96,9 @@ async function isAdmin(request, env) {
     const { payload } = await jwtVerify(token, keyset, {
       issuer, audience: env.POLICY_AUD, algorithms: ['RS256']
     });
-    return String(payload.email || '').toLowerCase() === env.ADMIN_EMAIL.toLowerCase();
+    const allowed = String(env.ADMIN_EMAIL).split(/[,\s]+/).map(e => e.trim().toLowerCase()).filter(Boolean);
+    const email = String(payload.email || '').toLowerCase();
+    return email !== '' && allowed.includes(email);
   } catch {
     return false;
   }

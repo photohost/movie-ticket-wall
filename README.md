@@ -24,7 +24,7 @@
 3. 執行 `npm ci`、`npx wrangler d1 execute harunoji-ticket-wall --remote --file=./schema.sql`、`npx wrangler d1 migrations apply harunoji-ticket-wall --remote`、`npx wrangler deploy`。既有資料庫請先套用遷移，再部署新版。
 4. 先測草稿、發布、重新編輯、取消發布和手機版，再切換主網站入口。
 
-Cloudflare Access 應用程式必須真的在邊緣保護管理路徑。僅有 Worker 裡的 `ADMIN_EMAIL` 設定不會替使用者提供登入畫面。
+Cloudflare Access 應用程式必須真的在邊緣保護管理路徑。僅有 Worker 裡的 `ADMIN_EMAIL` 設定不會替使用者提供登入畫面。`ADMIN_EMAIL` 可用逗號分隔填入多個信箱，且信箱也必須同時加入 Access 的允許規則。
 
 ## 本機開發
 
